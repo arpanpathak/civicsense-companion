@@ -16,7 +16,7 @@
 
 ## What This Is
 
-A **Kotlin Multiplatform** mobile app that displays real-time detection alerts from the [CivicSense](https://github.com/arpanpathak/driving-civicsense-vision-model) Rust perception pipeline. It connects via **gRPC** to receive intersection violations, lane camping warnings, stop sign alerts, and road hazard notifications — right on your phone.
+A **Kotlin Multiplatform** mobile app that displays real-time detection alerts from the [CivicSense](https://github.com/arpanpathak/driving-civicsense-vision-model) Rust perception pipeline. It connects via **gRPC** to receive intersection violations, lane camping warnings, stop sign alerts, and road hazard notifications, right on your phone.
 
 ### Architecture
 
@@ -114,7 +114,7 @@ Full definition in [`proto/civicsense.proto`](proto/civicsense.proto).
 
 ## License
 
-**Apache 2.0** — permissive license, patent protection.  
+**Apache 2.0**, permissive license, patent protection.  
 The parent Rust pipeline ([driving-civicsense-vision-model](https://github.com/arpanpathak/driving-civicsense-vision-model)) remains **AGPL v3**.
 
 ---
