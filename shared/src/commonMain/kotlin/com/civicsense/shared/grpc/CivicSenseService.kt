@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
  *  - Android: uses gRPC-java / grpc-kotlin against the pipeline gRPC server.
  *  - iOS: uses Ktor + gRPC-web or a lightweight HTTP bridge.
  *
- * The shared ViewModel calls this interface — never platform-specific APIs.
+ * The shared ViewModel calls this interface, never platform-specific APIs.
  */
 interface CivicSenseService {
 
@@ -20,7 +20,7 @@ interface CivicSenseService {
      * Server-streaming: subscribe to real-time alerts from the pipeline.
      * Returns a cold Flow that emits [AlertEvent] as they arrive.
      *
-     * @param severityFilter optional — only receive alerts of these severities.
+     * @param severityFilter optional, only receive alerts of these severities.
      */
     fun subscribeAlerts(severityFilter: List<AlertSeverity>? = null): Flow<AlertEvent>
 

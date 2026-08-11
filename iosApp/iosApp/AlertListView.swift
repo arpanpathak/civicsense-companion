@@ -1,7 +1,7 @@
 import SwiftUI
 import CivicSenseShared
 
-/// Scrollable alert log — shows the most recent alerts from the pipeline.
+/// Scrollable alert log, shows the most recent alerts from the pipeline.
 struct AlertListView: View {
 
     let viewModel: CivicSenseViewModel

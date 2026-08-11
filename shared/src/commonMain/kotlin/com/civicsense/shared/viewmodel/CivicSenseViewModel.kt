@@ -166,7 +166,7 @@ class CivicSenseViewModel(
                 _activeAlerts.value = state.activeAlerts
                 _systemStatus.value = state.systemStatus
             } catch (_: Exception) {
-                // silent — connectivity loss is handled by the alert stream
+                // silent, connectivity loss is handled by the alert stream
             }
         }
     }

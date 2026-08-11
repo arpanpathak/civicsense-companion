@@ -1,5 +1,5 @@
 // ──────────────────────────────────────────────────────────
-//  CivicSense — gRPC contract for Edge AI perception alerts
+//  CivicSense, gRPC contract for Edge AI perception alerts
 //  Protocol between Rust perception pipeline + KMP companion
 // ──────────────────────────────────────────────────────────
 

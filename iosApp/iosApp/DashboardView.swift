@@ -9,8 +9,8 @@ struct DashboardView: View {
     @State private var connectionColor = Color.gray
     @State private var activeAlerts: [ActiveAlert] = []
     @State private var fps: Float = 0
-    @State private var uptime: String = "—"
-    @State private var pipelineState: String = "—"
+    @State private var uptime: String = "-"
+    @State private var pipelineState: String = "-"
     @State private var criticalCount = 0
     @State private var warningCount = 0
     @State private var infoCount = 0
@@ -36,7 +36,7 @@ struct DashboardView: View {
                             .font(.headline)
 
                         if activeAlerts.isEmpty {
-                            Text("No active alerts — all clear.")
+                            Text("No active alerts, all clear.")
                                 .foregroundColor(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         } else {
@@ -167,5 +167,5 @@ struct DashboardView: View {
 /// In production, use the `SKIE` compiler plugin or
 /// `KMP-NativeCoroutines` for ergonomic Swift async/await bridging.
 class FlowAdapter<T> {
-    // Placeholder — actual bridging depends on the KMP toolchain.
+    // Placeholder, actual bridging depends on the KMP toolchain.
 }

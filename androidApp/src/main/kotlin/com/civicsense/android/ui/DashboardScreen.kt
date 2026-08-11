@@ -76,7 +76,7 @@ fun DashboardScreen(
 
         if (activeAlerts.isEmpty()) {
             Text(
-                text = "No active alerts — all clear.",
+                text = "No active alerts, all clear.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
             )

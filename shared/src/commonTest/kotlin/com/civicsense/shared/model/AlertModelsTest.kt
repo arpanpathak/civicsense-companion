@@ -75,7 +75,7 @@ class AlertModelsTest {
             severity = AlertSeverity.CRITICAL,
             category = AlertCategory.INTERSECTION_OCCUPANCY,
             title = "Intersection Blocked",
-            description = "Do not enter — intersection is gridlocked.",
+            description = "Do not enter, intersection is gridlocked.",
             active = true,
             distanceM = 15.0f,
             egoSpeedKmh = 45.0f

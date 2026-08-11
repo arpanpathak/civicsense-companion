@@ -12,7 +12,7 @@ import CivicSenseShared
 @main
 struct CivicSenseApp: App {
 
-    /// Shared ViewModel — lifetime matches the app.
+    /// Shared ViewModel, lifetime matches the app.
     let viewModel: CivicSenseViewModel
 
     init() {
