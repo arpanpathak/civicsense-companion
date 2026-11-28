@@ -2,121 +2,112 @@
 
 # CivicSense Companion
 
-> *Kotlin Multiplatform mobile companion for the CivicSense Edge AI perception pipeline.*
+**Kotlin Multiplatform mobile HUD for real-time driver alerts and pipeline telemetry over gRPC.**
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1.20-purple.svg)](https://kotlinlang.org)
-[![Platform](https://img.shields.io/badge/Android-Compose-brightgreen)]()
-[![Platform](https://img.shields.io/badge/iOS-SwiftUI-blue)]()
-[![gRPC](https://img.shields.io/badge/gRPC-v1.71-red)]()
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2f7f86?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.1.20-7f52ff?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Android](https://img.shields.io/badge/Android-Jetpack%20Compose-3ddc84?style=for-the-badge&logo=android&logoColor=black)](#build-and-run)
+[![iOS](https://img.shields.io/badge/iOS-SwiftUI-000000?style=for-the-badge&logo=apple&logoColor=white)](#build-and-run)
+[![gRPC](https://img.shields.io/badge/Transport-gRPC%20v1.71-244c5a?style=for-the-badge&logo=grpc&logoColor=white)](#grpc-service-contract)
+[![CivicSense](https://img.shields.io/badge/Ecosystem-CivicSense-14508c?style=for-the-badge&logo=github&logoColor=white)](https://github.com/arpanpathak/driving-civicsense-vision-model)
 
 </div>
 
 ---
 
-## What This Is
+## Overview
 
-A **Kotlin Multiplatform** mobile app that displays real-time detection alerts from the [CivicSense](https://github.com/arpanpathak/driving-civicsense-vision-model) Rust perception pipeline. It connects via **gRPC** to receive intersection violations, lane camping warnings, stop sign alerts, and road hazard notifications, right on your phone.
+**CivicSense Companion** is the mobile human-machine interface (HMI) for the [CivicSense](https://github.com/arpanpathak/driving-civicsense-vision-model) on-device Rust perception pipeline. Built with **Kotlin Multiplatform**, it shares domain models, state management, and service abstractions across Android and iOS while rendering native UIs in **Jetpack Compose** and **SwiftUI**.
 
-### Architecture
+The application connects directly to the edge inference node over the local in-vehicle network (`:50051`) to display live intersection blockage warnings, dilemma-zone alerts, lane-discipline feedback, and pipeline health metrics with zero cloud relay.
 
-The Rust pipeline runs on the edge device and exposes a gRPC server. The companion app connects over the local network to receive real-time alerts.
+---
 
-| Side | Component | Description |
-|------|-----------|-------------|
-| **Rust Pipeline** | Perception Engine | YOLOv8/v11 ONNX + Deep SORT tracking |
-| | Alert Engine | Lane / intersection / hazard detection |
-| | gRPC Server | Exposes `CivicSenseAlertService` on `:50051` |
-| **Companion App** | `shared/` KMP module | Domain models, service interface, ViewModel |
-| | Android UI | Jetpack Compose + Material 3 |
-| | iOS UI | SwiftUI |
+## Architecture
 
-**Data flow:** Pipeline detects events -> gRPC stream (SubscribeAlerts) -> shared ViewModel -> platform UI updates
+<p align="center">
+  <img src="assets/architecture.svg" alt="CivicSense Companion Kotlin Multiplatform and gRPC architecture" width="960"/>
+</p>
 
-## Tech Stack
+### Technology Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Shared logic | Kotlin Multiplatform (Kotlin 2.1.20) |
-| Android UI | Jetpack Compose + Material 3 |
-| iOS UI | SwiftUI |
-| Transport (Android) | gRPC + OkHttp |
-| Transport (iOS) | Ktor HTTP client |
-| Concurrency | Kotlin Coroutines + StateFlow |
-| Build | Gradle 8.12 + Version Catalog |
+| Layer | Implementation |
+| :--- | :--- |
+| **Shared Logic** | Kotlin Multiplatform (`Kotlin 2.1.20`), Coroutines, `StateFlow` |
+| **Android UI** | Jetpack Compose + Material 3 |
+| **iOS UI** | SwiftUI |
+| **Android Transport** | gRPC `v1.71` over OkHttp |
+| **iOS Transport** | Ktor HTTP client |
+| **Build System** | Gradle 8.12 with TOML Version Catalog (`gradle/libs.versions.toml`) |
+
+---
 
 ## Project Structure
 
-| Path | Purpose |
-|------|---------|
-| `proto/civicsense.proto` | gRPC contract between Rust pipeline and app |
-| `shared/src/commonMain/` | Cross-platform models, service interface, ViewModel |
-| `shared/src/androidMain/` | gRPC Android transport (OkHttp) |
-| `shared/src/iosMain/` | Ktor HTTP transport (iOS) |
-| `androidApp/` | Jetpack Compose UI (MainActivity, Dashboard, Alert Log) |
-| `iosApp/iosApp/` | SwiftUI app (ContentView, DashboardView, AlertListView) |
-| `build.gradle.kts` | Root Gradle build config |
-| `settings.gradle.kts` | Gradle settings with module includes |
-| `gradle/libs.versions.toml` | Version catalog for dependencies |
+| Path | Responsibility |
+| :--- | :--- |
+| `proto/civicsense.proto` | Canonical Protocol Buffers / gRPC service contract |
+| `shared/src/commonMain/` | Cross-platform domain models, alert repository interface, and shared ViewModel |
+| `shared/src/androidMain/` | Android gRPC client transport (OkHttp) |
+| `shared/src/iosMain/` | iOS Ktor transport bridge |
+| `androidApp/` | Native Android UI (`MainActivity`, Dashboard, Alert Log) |
+| `iosApp/iosApp/` | Native SwiftUI views (`ContentView`, `DashboardView`, `AlertListView`) |
+| `build.gradle.kts` / `settings.gradle.kts` | Multi-module Gradle build configuration |
 
-## Getting Started
+---
 
-### Prerequisites
+## gRPC Service Contract
 
-- **Android**: Android Studio Ladybug+, JDK 17
-- **iOS**: Xcode 16+, CocoaPods or SPM (for gRPC-Swift)
-- **Rust pipeline**: Running gRPC server from `driving-civicsense-vision-model`
-
-### Build & Run (Android)
-
-```bash
-./gradlew :androidApp:assembleDebug
-# Install APK on device / emulator
-```
-
-### Build & Run (iOS)
-
-```bash
-# 1. Build the shared KMP framework
-./gradlew :shared:linkDebugFrameworkIosSimulatorArm64
-
-# 2. Open iosApp in Xcode, link CivicSenseShared.framework, and run
-#    (Xcode project setup must include the framework in search paths)
-```
-
-### gRPC Service Contract
-
-The app expects the Rust pipeline to expose a gRPC server implementing:
+The companion connects to the edge pipeline's `CivicSenseAlertService` (defined in [`proto/civicsense.proto`](proto/civicsense.proto)):
 
 ```protobuf
 service CivicSenseAlertService {
-  // Server-streaming alerts
+  // Server-streaming live safety alerts
   rpc SubscribeAlerts(AlertSubscription) returns (stream AlertEvent);
 
-  // Current state snapshot
+  // On-demand snapshot of current pipeline state
   rpc GetCurrentState(Empty) returns (CivicSenseState);
 
-  // Health check
+  // Liveness probe
   rpc Ping(Empty) returns (Pong);
 }
 ```
 
-Full definition in [`proto/civicsense.proto`](proto/civicsense.proto).
+### Application Views
 
-## Screens
-
-| Dashboard | Alert Log |
-|-----------|-----------|
-| Pipeline connection status | Scrollable alert history |
-| FPS / uptime / state | Severity-colored icons |
-| Active alerts summary | Distance & speed context |
-| Critical / Warning / Info badges | Resolved status indicator |
-
-## License
-
-**Apache 2.0**, permissive license, patent protection.  
-The parent Rust pipeline ([driving-civicsense-vision-model](https://github.com/arpanpathak/driving-civicsense-vision-model)) remains **AGPL v3**.
+| Screen | Displayed Information |
+| :--- | :--- |
+| **Dashboard** | Pipeline connection state, live FPS and uptime, active alert severity counters (`Critical`, `Warning`, `Info`) |
+| **Alert Log** | Chronological alert feed with severity indicators, distance/speed context, and resolution state |
 
 ---
 
-<div align="center"><i>Your windshield's co-pilot, now in your pocket.</i></div>
+## Build and Run
+
+### Prerequisites
+
+- **Android:** Android Studio Ladybug+ and JDK 17
+- **iOS:** Xcode 16+ with CocoaPods or Swift Package Manager
+- **Edge Backend:** Running gRPC server from [`driving-civicsense-vision-model`](https://github.com/arpanpathak/driving-civicsense-vision-model)
+
+### Android
+
+```bash
+./gradlew :androidApp:assembleDebug
+# Install the generated APK onto a device or emulator on the same LAN/hotspot
+```
+
+### iOS
+
+```bash
+# 1. Compile the shared KMP framework for Apple Silicon simulator
+./gradlew :shared:linkDebugFrameworkIosSimulatorArm64
+
+# 2. Open iosApp in Xcode, verify CivicSenseShared.framework is in search paths, and run
+```
+
+---
+
+## License
+
+Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)). The parent Rust perception pipeline ([`driving-civicsense-vision-model`](https://github.com/arpanpathak/driving-civicsense-vision-model)) is licensed separately under **GNU AGPL-3.0**.
