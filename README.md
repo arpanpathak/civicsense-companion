@@ -31,28 +31,62 @@ The application connects directly to the edge inference node over the local in-v
 
 ### Technology Stack
 
-| Layer | Implementation |
-| :--- | :--- |
-| **Shared Logic** | Kotlin Multiplatform (`Kotlin 2.1.20`), Coroutines, `StateFlow` |
-| **Android UI** | Jetpack Compose + Material 3 |
-| **iOS UI** | SwiftUI |
-| **Android Transport** | gRPC `v1.71` over OkHttp |
-| **iOS Transport** | Ktor HTTP client |
-| **Build System** | Gradle 8.12 with TOML Version Catalog (`gradle/libs.versions.toml`) |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="28%" align="left">Layer</th>
+      <th width="72%" align="left">Implementation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="https://img.shields.io/badge/Shared_Logic-6D28D9?style=flat-square" alt="Shared Logic"/></td>
+      <td><strong>Kotlin Multiplatform</strong> (<code>Kotlin 2.1.20</code>), Coroutines, <code>StateFlow</code></td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/Android_UI-047857?style=flat-square" alt="Android UI"/></td>
+      <td><strong>Jetpack Compose</strong> + Material 3</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/iOS_UI-1E293B?style=flat-square" alt="iOS UI"/></td>
+      <td><strong>SwiftUI</strong> native views</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/Android_Transport-0E7490?style=flat-square" alt="Android Transport"/></td>
+      <td>gRPC <code>v1.71</code> over OkHttp</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/iOS_Transport-0E7490?style=flat-square" alt="iOS Transport"/></td>
+      <td>Ktor HTTP client bridge</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.shields.io/badge/Build_System-475569?style=flat-square" alt="Build System"/></td>
+      <td>Gradle 8.12 with TOML Version Catalog (<code>gradle/libs.versions.toml</code>)</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
 ## Project Structure
 
-| Path | Responsibility |
-| :--- | :--- |
-| `proto/civicsense.proto` | Canonical Protocol Buffers / gRPC service contract |
-| `shared/src/commonMain/` | Cross-platform domain models, alert repository interface, and shared ViewModel |
-| `shared/src/androidMain/` | Android gRPC client transport (OkHttp) |
-| `shared/src/iosMain/` | iOS Ktor transport bridge |
-| `androidApp/` | Native Android UI (`MainActivity`, Dashboard, Alert Log) |
-| `iosApp/iosApp/` | Native SwiftUI views (`ContentView`, `DashboardView`, `AlertListView`) |
-| `build.gradle.kts` / `settings.gradle.kts` | Multi-module Gradle build configuration |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="36%" align="left">Path</th>
+      <th width="64%" align="left">Responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>proto/civicsense.proto</code></td><td>Canonical Protocol Buffers / gRPC service contract</td></tr>
+    <tr><td><code>shared/src/commonMain/</code></td><td>Cross-platform domain models, alert repository interface, and shared ViewModel</td></tr>
+    <tr><td><code>shared/src/androidMain/</code></td><td>Android gRPC client transport (OkHttp)</td></tr>
+    <tr><td><code>shared/src/iosMain/</code></td><td>iOS Ktor transport bridge</td></tr>
+    <tr><td><code>androidApp/</code></td><td>Native Android UI (<code>MainActivity</code>, Dashboard, Alert Log)</td></tr>
+    <tr><td><code>iosApp/iosApp/</code></td><td>Native SwiftUI views (<code>ContentView</code>, <code>DashboardView</code>, <code>AlertListView</code>)</td></tr>
+    <tr><td><code>build.gradle.kts</code></td><td>Multi-module Gradle configuration &amp; <code>settings.gradle.kts</code></td></tr>
+  </tbody>
+</table>
 
 ---
 
@@ -75,10 +109,24 @@ service CivicSenseAlertService {
 
 ### Application Views
 
-| Screen | Displayed Information |
-| :--- | :--- |
-| **Dashboard** | Pipeline connection state, live FPS and uptime, active alert severity counters (`Critical`, `Warning`, `Info`) |
-| **Alert Log** | Chronological alert feed with severity indicators, distance/speed context, and resolution state |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="24%" align="left">Screen</th>
+      <th width="76%" align="left">Displayed Information</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Dashboard</strong><br/><sub>Live telemetry</sub></td>
+      <td>Pipeline connection state, live FPS and uptime, active alert severity counters (<code>Critical</code>, <code>Warning</code>, <code>Info</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Alert Log</strong><br/><sub>Chronological feed</sub></td>
+      <td>Timestamped alert history with severity indicators, distance/speed context, and resolution state</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
