@@ -25,17 +25,9 @@ The application connects directly to the edge inference node over the local in-v
 
 ## Architecture
 
-```text
-Edge Node (driving-civicsense-vision-model)        Mobile Device (civicsense-companion)
-┌─────────────────────────────────────────┐        ┌─────────────────────────────────────────┐
-│  YOLO + Deep SORT + Kinematic Engine    │  gRPC  │  shared/ (KMP commonMain)               │
-│  CivicSenseAlertService (:50051)        │ ─────► │  Coroutines + StateFlow ViewModel       │
-└─────────────────────────────────────────┘        │   ├── androidMain (gRPC + OkHttp)       │
-                                                   │   │   └── androidApp (Jetpack Compose)  │
-                                                   │   └── iosMain (Ktor HTTP / gRPC-web)    │
-                                                   │       └── iosApp (SwiftUI)              │
-                                                   └─────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="CivicSense Companion Kotlin Multiplatform and gRPC architecture" width="960"/>
+</p>
 
 ### Technology Stack
 
